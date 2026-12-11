@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      # Keep major action upgrades separate for review.
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  # Separate entries keep each app's build and test security fixes together.
+  # Recursive globs cover future manifests within each app; add an entry for new apps.
+  # A zero PR limit disables routine version updates, not security updates.
+  - package-ecosystem: pip
+    directories:
+      - "/Alps-Images/apps/nemo-rl/**/*"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      nemo-rl-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directories:
+      - "/Alps-Images/apps/sfttrainer/**/*"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      sfttrainer-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
